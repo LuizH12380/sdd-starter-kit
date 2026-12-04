@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, testes, specs e docs
+    runs-on: ubuntu-latest
+    env:
+      OPENSPEC_TELEMETRY: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Markdown lint
+        run: npm run lint:md
+
+      - name: Validar ADRs
+        run: npm run check:adr
+
+      - name: Testes
+        run: npm test
+
+      - name: Instalar OpenSpec
+        run: npm i -g @fission-ai/openspec@2.2.0
+
+      - name: Validar specs do OpenSpec
+        run: openspec validate --all --strict
+
+      - name: Checar links locais da documentação
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress './**/*.md' --exclude-path node_modules
+          fail: true
