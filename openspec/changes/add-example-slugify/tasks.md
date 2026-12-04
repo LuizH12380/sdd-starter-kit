@@ -2,8 +2,8 @@
 
 ## 1. Testes (vermelho)
 
-- [ ] 1.1 Escrever `tests/slugify.test.ts` com um teste por cenário da spec `example-slugify` e verificar que todos falham
-- [ ] 1.2 Rodar `openspec validate add-example-slugify --strict` e verificar que passa
+- [x] 1.1 Escrever `tests/slugify.test.ts` com um teste por cenário da spec `example-slugify` e verificar que todos falham
+- [x] 1.2 Rodar `openspec validate add-example-slugify --strict` e verificar que passa
 
 ## 2. Implementação (verde)
 
