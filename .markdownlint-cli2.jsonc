@@ -1,0 +1,12 @@
+{
+  // Regras do markdownlint aplicadas a toda a documentação (Docs as Code).
+  "config": {
+    "default": true,
+    "MD013": false, // comprimento de linha: prosa em pt-BR fica mais legível sem quebra forçada
+    "MD024": { "siblings_only": true }, // cabeçalhos repetidos só são proibidos entre irmãos
+    "MD033": false, // HTML inline (comentários e badges)
+    "MD041": false // templates de issue/PR começam com front matter
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", "openspec/changes/**", "openspec/specs/**", ".claude/**", "CHANGELOG.md"]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "sdd-starter-kit",
+  "version": "0.1.0",
+  "description": "Template de projeto pronto para Spec-Driven Development (OpenSpec + ADR + Docs as Code).",
+  "license": "MIT",
+  "author": "Luiz Henrique de Jesus",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint:md": "markdownlint-cli2",
+    "check:adr": "node scripts/check-adr.mjs",
+    "check:spec": "openspec validate --all --strict",
+    "lint": "npm run typecheck && npm run lint:md && npm run check:adr",
+    "check": "npm run lint && npm test && npm run check:spec"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "markdownlint-cli2": "^0.24.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
