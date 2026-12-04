@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  Language: Portuguese
+  All artifacts must be written in Portuguese (pt-BR).
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Projeto: sdd-starter-kit, template de repositório para Spec-Driven Development.
+  Stack: TypeScript (ESM, strict) sobre Node 22, testes com vitest, sem dependências de runtime.
+  Código em src/, testes em tests/ (arquivo <modulo>.test.ts), scripts de manutenção em scripts/ (.mjs).
+  Fluxo: toda mudança de comportamento nasce como change OpenSpec; implementação com TDD (teste antes do código);
+  a change é arquivada após o merge; decisões arquiteturais viram ADR em docs/adr/ (formato MADR, com índice em docs/adr/README.md).
+  Testes não podem depender de rede externa. Commits seguem Conventional Commits em português.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
