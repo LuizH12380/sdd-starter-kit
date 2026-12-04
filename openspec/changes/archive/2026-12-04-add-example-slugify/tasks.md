@@ -12,5 +12,5 @@
 
 ## 3. Fechamento
 
-- [ ] 3.1 Documentar o uso do exemplo no README
-- [ ] 3.2 Arquivar a change com `openspec archive add-example-slugify --yes` e verificar que `openspec/specs/example-slugify/spec.md` existe
+- [x] 3.1 Documentar o uso do exemplo no README
+- [x] 3.2 Arquivar a change com `openspec archive add-example-slugify --yes` e verificar que `openspec/specs/example-slugify/spec.md` existe
