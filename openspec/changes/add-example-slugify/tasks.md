@@ -7,8 +7,8 @@
 
 ## 2. Implementação (verde)
 
-- [ ] 2.1 Implementar `src/slugify.ts` até todos os testes passarem
-- [ ] 2.2 Rodar `npm run typecheck` e verificar que não há erros de tipo
+- [x] 2.1 Implementar `src/slugify.ts` até todos os testes passarem
+- [x] 2.2 Rodar `npm run typecheck` e verificar que não há erros de tipo
 
 ## 3. Fechamento
 
