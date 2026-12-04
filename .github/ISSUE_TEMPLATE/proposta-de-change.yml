@@ -1,0 +1,33 @@
+name: Proposta de change
+description: Sugira um novo comportamento ou mudança, que virará uma change do OpenSpec.
+title: "[change] "
+labels: ["spec"]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Por quê
+      description: Qual problema esta mudança resolve? Para quem?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: O que muda
+      description: Comportamento esperado, em linguagem de usuário.
+    validations:
+      required: true
+  - type: textarea
+    id: scenarios
+    attributes:
+      label: Cenários
+      description: Exemplos no formato QUANDO/ENTÃO. Eles viram os cenários da spec e os testes.
+      placeholder: |
+        - QUANDO ... 
+        - ENTÃO ...
+  - type: input
+    id: capability
+    attributes:
+      label: Capability afetada
+      description: Nome em kebab-case (nova ou existente em openspec/specs/).
+      placeholder: example-slugify

@@ -1,0 +1,27 @@
+name: Bug
+description: Comportamento diferente do que a spec descreve.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Requisito/cenário da spec
+      description: Caminho e nome do requisito violado (ex.: openspec/specs/example-slugify/spec.md, "Remover acentos e diacríticos").
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Entrada usada e passos. Use apenas dados de exemplo.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado x obtido
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão / commit

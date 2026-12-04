@@ -1,0 +1,23 @@
+name: Decisão arquitetural
+description: Discuta uma escolha que deve virar ADR em docs/adr/.
+title: "[adr] "
+labels: ["adr"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+      description: Que força ou problema exige uma decisão?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Alternativas
+      description: Opções consideradas, com prós e contras.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta de decisão
