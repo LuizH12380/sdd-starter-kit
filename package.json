@@ -1,6 +1,6 @@
 {
   "name": "sdd-starter-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Template de projeto pronto para Spec-Driven Development (OpenSpec + ADR + Docs as Code).",
   "license": "MIT",
   "author": "Luiz Henrique de Jesus",
