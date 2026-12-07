@@ -12,8 +12,8 @@
 
 ## 3. Validação do template
 
-- [ ] 3.1 Criar `scripts/smoke-template.sh` e verificar localmente nas variantes `com-exemplo` e `sem-exemplo`
-- [ ] 3.2 Criar `.github/workflows/template.yml` com a matriz das duas variantes
+- [x] 3.1 Criar `scripts/smoke-template.sh` e verificar localmente nas variantes `com-exemplo` e `sem-exemplo`
+- [x] 3.2 Criar `.github/workflows/template.yml` com a matriz das duas variantes
 
 ## 4. Fechamento
 
