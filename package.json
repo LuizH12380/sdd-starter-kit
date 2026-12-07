@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "lint:md": "markdownlint-cli2",
     "check:adr": "node scripts/check-adr.mjs",
+    "new:adr": "node scripts/new-adr.mjs",
     "check:spec": "openspec validate --all --strict",
     "lint": "npm run typecheck && npm run lint:md && npm run check:adr",
     "check": "npm run lint && npm test && npm run check:spec"

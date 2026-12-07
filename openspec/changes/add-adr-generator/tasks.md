@@ -7,8 +7,8 @@
 
 ## 2. Implementação (verde)
 
-- [ ] 2.1 Implementar `scripts/new-adr.mjs` (função `createAdr` e CLI) até todos os testes passarem
-- [ ] 2.2 Adicionar o script `new:adr` ao `package.json` e verificar com `npm run lint`
+- [x] 2.1 Implementar `scripts/new-adr.mjs` (função `createAdr` e CLI) até todos os testes passarem
+- [x] 2.2 Adicionar o script `new:adr` ao `package.json` e verificar com `npm run lint`
 
 ## 3. Validação do template
 
