@@ -1,0 +1,40 @@
+name: Template
+
+# Valida o próprio template: gera um projeto de exemplo numa pasta temporária
+# (como o "Use this template" faria) e roda lint, testes, new:adr e openspec validate nele.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Projeto gerado (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [com-exemplo, sem-exemplo]
+    env:
+      OPENSPEC_TELEMETRY: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar OpenSpec
+        run: npm i -g @fission-ai/openspec@2.2.0
+
+      - name: Gerar e verificar projeto de exemplo
+        run: scripts/smoke-template.sh ${{ matrix.variant }}
