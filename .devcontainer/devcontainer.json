@@ -1,0 +1,21 @@
+{
+  // Ambiente pronto para o fluxo do kit: Node 22, dependências instaladas e CLI do OpenSpec.
+  // Funciona no VS Code (Dev Containers) e no GitHub Codespaces.
+  "name": "sdd-starter-kit",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "containerEnv": {
+    "OPENSPEC_TELEMETRY": "0"
+  },
+  "postCreateCommand": "npm ci && npm i -g @fission-ai/openspec@2.2.0",
+  "postAttachCommand": "openspec --version && npm run --silent check:adr",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vitest.explorer",
+        "DavidAnson.vscode-markdownlint",
+        "bierner.markdown-mermaid",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}
