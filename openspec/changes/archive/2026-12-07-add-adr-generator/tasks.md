@@ -17,6 +17,6 @@
 
 ## 4. Fechamento
 
-- [ ] 4.1 Criar o ADR 0002 usando `npm run new:adr` e preencher as seções
-- [ ] 4.2 Atualizar README, CONTRIBUTING e AGENTS com o novo comando
-- [ ] 4.3 Arquivar a change com `openspec archive add-adr-generator --yes` e verificar que `openspec/specs/adr-generator/spec.md` existe
+- [x] 4.1 Criar o ADR 0002 usando `npm run new:adr` e preencher as seções
+- [x] 4.2 Atualizar README, CONTRIBUTING e AGENTS com o novo comando
+- [x] 4.3 Arquivar a change com `openspec archive add-adr-generator --yes` e verificar que `openspec/specs/adr-generator/spec.md` existe
