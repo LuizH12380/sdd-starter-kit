@@ -49,10 +49,9 @@ Faça isso em um commit próprio (`chore(openspec): arquiva add-minha-feature`).
 
 Nova dependência, mudança de padrão, banco, infraestrutura ou qualquer escolha difícil de desfazer vira um ADR:
 
-1. Copie [`docs/adr/template.md`](docs/adr/template.md) para `docs/adr/NNNN-titulo.md`.
+1. Rode `npm run new:adr -- "Título da decisão"`: o comando cria `docs/adr/NNNN-titulo-da-decisao.md` a partir do [template](docs/adr/template.md) e acrescenta a linha no índice [`docs/adr/README.md`](docs/adr/README.md).
 2. Preencha Contexto, Decisão, Alternativas consideradas e Consequências.
-3. Adicione a linha no índice [`docs/adr/README.md`](docs/adr/README.md).
-4. Rode `npm run check:adr`.
+3. Rode `npm run check:adr`.
 
 ## Commits e PRs
 
