@@ -1,9 +1,22 @@
 # sdd-starter-kit
 
 [![CI](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/ci.yml)
+[![Template](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/template.yml/badge.svg)](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/template.yml)
+[![Release](https://img.shields.io/github/v/release/LuizH12380/sdd-starter-kit?label=release)](https://github.com/LuizH12380/sdd-starter-kit/releases)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+[![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
+[![OpenSpec 2.2.0](https://img.shields.io/badge/OpenSpec-2.2.0-6f42c1)](openspec/)
+[![Dev Container](https://img.shields.io/badge/Dev%20Container-pronto-0078D4?logo=visualstudiocode&logoColor=white)](.devcontainer/devcontainer.json)
 
 Template de repositório pronto para **Spec-Driven Development**: OpenSpec configurado, ADRs no formato MADR, testes, CI que valida specs e documentação, e templates de PR e issue que lembram de spec, ADR e testes.
+
+## Destaques
+
+- **Spec antes do código**: OpenSpec configurado em português, com duas capabilities vivas (`example-slugify` e `adr-generator`) e as changes que as criaram arquivadas.
+- **ADR em um comando**: `npm run new:adr -- "Título"` cria o próximo ADR numerado e atualiza o índice; `npm run check:adr` barra ADR incompleto ou fora do índice.
+- **O template se testa sozinho**: o workflow [Template](.github/workflows/template.yml) gera um projeto novo numa pasta temporária (com e sem o exemplo) e roda lint, testes e `openspec validate` nele.
+- **Zero dependências de runtime**, TDD em todos os scripts (vitest), CI com markdownlint e checagem de links, devcontainer pronto para Codespaces.
 
 ## O que é
 
@@ -12,8 +25,11 @@ Um ponto de partida para projetos em que **a especificação vem antes do códig
 - [`openspec/`](openspec/): OpenSpec inicializado em português, com `context` preenchido e uma spec viva de exemplo ([`example-slugify`](openspec/specs/example-slugify/spec.md)) e a change que a originou arquivada em [`openspec/changes/archive/`](openspec/changes/archive/).
 - [`docs/adr/`](docs/adr/): [template MADR](docs/adr/template.md), [índice](docs/adr/README.md) e o [ADR 0001](docs/adr/0001-escolha-de-stack.md) com a escolha de stack do próprio kit.
 - `src/` e `tests/`: um módulo de exemplo (`slugify`) em TypeScript, feito com TDD a partir dos cenários da spec.
+- [`scripts/new-adr.mjs`](scripts/new-adr.mjs): `npm run new:adr -- "Título"` cria o próximo ADR a partir do template e acrescenta a linha no índice (spec [`adr-generator`](openspec/specs/adr-generator/spec.md)).
 - [`scripts/check-adr.mjs`](scripts/check-adr.mjs): valida que todo ADR tem as seções obrigatórias, Status, Data e está no índice.
 - [CI](.github/workflows/ci.yml): typecheck, markdownlint, ADRs, testes, `openspec validate --all --strict` e checagem de links locais.
+- [Validação do template](.github/workflows/template.yml): [`scripts/smoke-template.sh`](scripts/smoke-template.sh) gera um projeto a partir do template e roda a verificação completa nele.
+- [`.devcontainer/`](.devcontainer/devcontainer.json): Node 22 e CLI do OpenSpec prontos no VS Code ou no Codespaces.
 - [`AGENTS.md`](AGENTS.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [template de PR](.github/pull_request_template.md) e [templates de issue](.github/ISSUE_TEMPLATE/).
 
 ## Por que existe
@@ -46,7 +62,7 @@ npm run check
 
 ## Instalar, rodar e testar
 
-Requisitos: Node 22+ e npm. O CLI do OpenSpec é opcional localmente (o CI instala).
+Requisitos: Node 22+ e npm. O CLI do OpenSpec é opcional localmente (o CI instala). Com o [devcontainer](.devcontainer/devcontainer.json) (VS Code ou Codespaces), tudo já vem instalado.
 
 ```bash
 npm ci
@@ -54,9 +70,32 @@ npm test               # testes (vitest)
 npm run lint           # typecheck + markdownlint + check:adr
 npm i -g @fission-ai/openspec@2.2.0
 npm run check          # lint + testes + openspec validate --all --strict
+scripts/smoke-template.sh sem-exemplo   # gera um projeto a partir do template e roda o check nele
 ```
 
 ## Exemplo de uso
+
+### Criar um ADR
+
+Saída real da criação do [ADR 0002](docs/adr/0002-gerador-de-adrs-sem-dependencias.md) deste repositório:
+
+```console
+$ npm run new:adr -- "Gerador de ADRs sem dependências" --date 2026-12-07
+
+> sdd-starter-kit@0.1.0 new:adr
+> node scripts/new-adr.mjs Gerador de ADRs sem dependências --date 2026-12-07
+
+new-adr: criado docs/adr/0002-gerador-de-adrs-sem-dependencias.md
+new-adr: índice docs/adr/README.md atualizado; preencha Contexto, Decisão, Alternativas e Consequências.
+
+$ git diff docs/adr/README.md
+ | [0001](0001-escolha-de-stack.md) | Escolha de stack do starter kit | Aceito | 2026-12-04 |
++| [0002](0002-gerador-de-adrs-sem-dependencias.md) | Gerador de ADRs sem dependências | Proposto | 2026-12-07 |
+```
+
+Sem `--date`, usa a data de hoje. O ADR nasce com Status `Proposto` e já passa no `npm run check:adr`; falta só preencher as seções.
+
+### Módulo de exemplo
 
 O módulo de exemplo gera slugs para URLs, conforme a spec [`example-slugify`](openspec/specs/example-slugify/spec.md):
 
@@ -75,9 +114,9 @@ O verificador de ADRs roda direto no terminal:
 $ npm run check:adr
 check-adr: ADRs em docs/adr estão completos e indexados.
 
-$ node scripts/check-adr.mjs docs/adr   # depois de criar 0002 sem colocar no índice
+$ node scripts/check-adr.mjs docs/adr   # depois de copiar o template à mão para 0003 e esquecer o índice
 check-adr: 1 problema(s) em docs/adr:
-  - 0002-banco-de-dados.md: não está listado em README.md
+  - 0003-banco-de-dados.md: não está listado em README.md
 ```
 
 ## Fluxo de trabalho
@@ -85,7 +124,33 @@ check-adr: 1 problema(s) em docs/adr:
 ```text
 propor change ──► revisar spec ──► TDD (teste vermelho → código → verde) ──► merge ──► arquivar change
                                                      │
-                                                     └─► decisão arquitetural? ──► ADR em docs/adr/
+                                                     └─► decisão arquitetural? ──► npm run new:adr
+```
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    subgraph Repo["Repositório (template)"]
+        CH["openspec/changes/&lt;id&gt;<br/>proposal, design, tasks, spec delta"]
+        SP["openspec/specs/<br/>specs vivas"]
+        T["tests/*.test.ts"]
+        C["src/ e scripts/"]
+        ADR["docs/adr/<br/>template, índice, NNNN-*.md"]
+    end
+
+    CH -- "openspec archive" --> SP
+    CH -- "cenários viram testes" --> T
+    T -- "TDD" --> C
+    NEW["npm run new:adr"] -- "cria NNNN + linha no índice" --> ADR
+
+    subgraph CI["GitHub Actions"]
+        CI1["ci.yml<br/>typecheck, markdownlint, check:adr,<br/>vitest, openspec validate, links"]
+        CI2["template.yml<br/>smoke-template.sh: projeto gerado<br/>com e sem exemplo"]
+    end
+
+    Repo --> CI1
+    Repo -- "git ls-files → pasta temporária" --> CI2
 ```
 
 Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -97,24 +162,34 @@ Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
 ├── .github/
 │   ├── ISSUE_TEMPLATE/          # proposta de change, bug, decisão arquitetural
 │   ├── pull_request_template.md # checklist de spec, ADR e testes
-│   └── workflows/ci.yml
+│   ├── dependabot.yml
+│   └── workflows/               # ci.yml e template.yml
+├── .devcontainer/               # Node 22 + OpenSpec
 ├── docs/adr/                    # ADRs (MADR), template e índice
 ├── openspec/
 │   ├── config.yaml              # contexto do projeto para o OpenSpec
 │   ├── changes/                 # changes ativas e archive/
 │   └── specs/                   # specs vivas (estado atual do sistema)
-├── scripts/check-adr.mjs        # validador de ADRs
+├── scripts/
+│   ├── check-adr.mjs            # validador de ADRs
+│   ├── new-adr.mjs              # gerador do próximo ADR
+│   └── smoke-template.sh        # gera e verifica um projeto a partir do template
 ├── src/slugify.ts               # módulo de exemplo
 ├── tests/                       # testes vitest (um por cenário da spec)
 ├── AGENTS.md
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── SECURITY.md
 └── package.json
 ```
 
 ## Roadmap
 
+- [x] Criar ADR numerado e atualizar o índice com um comando (`npm run new:adr`, v0.2.0).
+- [x] CI que valida o próprio template gerando um projeto de exemplo (v0.2.0).
+- [x] Devcontainer com Node 22 e OpenSpec (v0.2.0).
+- [ ] `npm run new:adr -- --supersedes NNNN`: marcar o ADR antigo como substituído automaticamente.
 - [ ] Workflow opcional que comenta no PR quando há change sem spec delta.
-- [ ] Gerar o índice de ADRs automaticamente (`npm run adr:index`).
 - [ ] Variante do template para Python (uv + pytest).
 - [ ] ESLint, se um ADR justificar a dependência extra.
 
