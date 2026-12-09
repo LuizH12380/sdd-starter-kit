@@ -16,7 +16,13 @@ Depois:
 2. Quando a decisão for aceita, troque o Status para `Aceito` no ADR e no índice.
 3. Rode `npm run check:adr`; o CI executa a mesma verificação.
 
-ADRs não são apagados. Quando uma decisão muda, crie um novo ADR e marque o antigo como `Substituído por [NNNN](NNNN-titulo.md)`.
+ADRs não são apagados. Quando uma decisão muda, crie o ADR novo já apontando para o antigo:
+
+```bash
+npm run new:adr -- --supersedes 0001 "Nova escolha de stack"
+```
+
+Com `--supersedes NNNN`, além de criar o ADR novo (MMMM), o comando acrescenta nele a linha `- Substitui: [NNNN](NNNN-titulo.md)`, troca o Status do ADR NNNN para `Substituído por [MMMM](MMMM-titulo.md)` e atualiza a coluna Status do NNNN no índice. Se o ADR não existir, já estiver substituído ou estiver fora do índice, nada é alterado.
 
 ## Índice
 

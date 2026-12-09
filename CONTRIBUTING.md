@@ -53,6 +53,8 @@ Nova dependência, mudança de padrão, banco, infraestrutura ou qualquer escolh
 2. Preencha Contexto, Decisão, Alternativas consideradas e Consequências.
 3. Rode `npm run check:adr`.
 
+Se a decisão substitui outra, use `npm run new:adr -- --supersedes NNNN "Título"`: o ADR antigo não é apagado, ganha o Status `Substituído por [...]` (também no índice) e o novo ganha a linha `- Substitui: [...]`.
+
 ## Commits e PRs
 
 - Commits pequenos em [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português: `feat:`, `fix:`, `test:`, `docs:`, `ci:`, `chore:`.
