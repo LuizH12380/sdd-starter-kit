@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/ci.yml)
 [![Template](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/template.yml/badge.svg)](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/template.yml)
+[![Spec reminder](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/spec-reminder.yml/badge.svg)](https://github.com/LuizH12380/sdd-starter-kit/actions/workflows/spec-reminder.yml)
 [![Release](https://img.shields.io/github/v/release/LuizH12380/sdd-starter-kit?label=release)](https://github.com/LuizH12380/sdd-starter-kit/releases)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=nodedotjs&logoColor=white)](package.json)
@@ -13,8 +14,9 @@ Template de repositório pronto para **Spec-Driven Development**: OpenSpec confi
 
 ## Destaques
 
-- **Spec antes do código**: OpenSpec configurado em português, com duas capabilities vivas (`example-slugify` e `adr-generator`) e as changes que as criaram arquivadas.
-- **ADR em um comando**: `npm run new:adr -- "Título"` cria o próximo ADR numerado e atualiza o índice; `npm run check:adr` barra ADR incompleto ou fora do índice.
+- **Spec antes do código**: OpenSpec configurado em português, com três capabilities vivas (`example-slugify`, `adr-generator` e `spec-delta-reminder`) e as changes que as criaram arquivadas.
+- **ADR em um comando**: `npm run new:adr -- "Título"` cria o próximo ADR numerado e atualiza o índice; com `--supersedes NNNN`, marca o ADR antigo como substituído (link nos dois sentidos e índice atualizado). `npm run check:adr` barra ADR incompleto ou fora do índice.
+- **Lembrete de spec no PR**: o workflow opcional [Spec reminder](.github/workflows/spec-reminder.yml) comenta no PR quando há código alterado sem spec delta do OpenSpec, sem bloquear o merge.
 - **O template se testa sozinho**: o workflow [Template](.github/workflows/template.yml) gera um projeto novo numa pasta temporária (com e sem o exemplo) e roda lint, testes e `openspec validate` nele.
 - **Zero dependências de runtime**, TDD em todos os scripts (vitest), CI com markdownlint e checagem de links, devcontainer pronto para Codespaces.
 
@@ -25,7 +27,8 @@ Um ponto de partida para projetos em que **a especificação vem antes do códig
 - [`openspec/`](openspec/): OpenSpec inicializado em português, com `context` preenchido e uma spec viva de exemplo ([`example-slugify`](openspec/specs/example-slugify/spec.md)) e a change que a originou arquivada em [`openspec/changes/archive/`](openspec/changes/archive/).
 - [`docs/adr/`](docs/adr/): [template MADR](docs/adr/template.md), [índice](docs/adr/README.md) e o [ADR 0001](docs/adr/0001-escolha-de-stack.md) com a escolha de stack do próprio kit.
 - `src/` e `tests/`: um módulo de exemplo (`slugify`) em TypeScript, feito com TDD a partir dos cenários da spec.
-- [`scripts/new-adr.mjs`](scripts/new-adr.mjs): `npm run new:adr -- "Título"` cria o próximo ADR a partir do template e acrescenta a linha no índice (spec [`adr-generator`](openspec/specs/adr-generator/spec.md)).
+- [`scripts/new-adr.mjs`](scripts/new-adr.mjs): `npm run new:adr -- "Título"` cria o próximo ADR a partir do template e acrescenta a linha no índice; `--supersedes NNNN` marca o ADR NNNN como substituído (spec [`adr-generator`](openspec/specs/adr-generator/spec.md)).
+- [`scripts/check-spec-delta.mjs`](scripts/check-spec-delta.mjs) e o workflow opcional [Spec reminder](.github/workflows/spec-reminder.yml): comentam no PR quando `src/` ou `scripts/` mudam sem spec delta (spec [`spec-delta-reminder`](openspec/specs/spec-delta-reminder/spec.md), [ADR 0003](docs/adr/0003-lembrete-de-spec-delta-como-comentario-nao-bloqueante.md)).
 - [`scripts/check-adr.mjs`](scripts/check-adr.mjs): valida que todo ADR tem as seções obrigatórias, Status, Data e está no índice.
 - [CI](.github/workflows/ci.yml): typecheck, markdownlint, ADRs, testes, `openspec validate --all --strict` e checagem de links locais.
 - [Validação do template](.github/workflows/template.yml): [`scripts/smoke-template.sh`](scripts/smoke-template.sh) gera um projeto a partir do template e roda a verificação completa nele.
@@ -59,6 +62,7 @@ npm run check
 4. **Exemplo**: apague `src/slugify.ts`, `tests/slugify.test.ts`, `openspec/specs/example-slugify/` e a change arquivada `openspec/changes/archive/*-add-example-slugify/`.
 5. **Outra linguagem?** Troque os passos de typecheck e testes no [workflow de CI](.github/workflows/ci.yml); a validação do OpenSpec, de ADRs e de Markdown continua igual.
 6. **AGENTS.md**: ajuste comandos e convenções para o seu projeto.
+7. **Lembrete de spec no PR** (opcional): ajuste `CODE_PREFIXES` em [`spec-reminder.yml`](.github/workflows/spec-reminder.yml) se o código não fica em `src/` e `scripts/`; para desligar, crie a variável de repositório `SPEC_REMINDER=off` ou apague o arquivo.
 
 ## Instalar, rodar e testar
 
@@ -95,6 +99,53 @@ $ git diff docs/adr/README.md
 
 Sem `--date`, usa a data de hoje. O ADR nasce com Status `Proposto` e já passa no `npm run check:adr`; falta só preencher as seções.
 
+### Substituir um ADR
+
+Quando uma decisão muda, o ADR antigo não é apagado: o novo aponta para ele e ele aponta para o novo. Saída real numa cópia deste repositório:
+
+```console
+$ npm run new:adr -- --supersedes 0001 "Stack com Bun" --date 2026-12-09
+
+> sdd-starter-kit@0.2.0 new:adr
+> node scripts/new-adr.mjs --supersedes 0001 Stack com Bun --date 2026-12-09
+
+new-adr: criado docs/adr/0004-stack-com-bun.md
+new-adr: docs/adr/0001-escolha-de-stack.md marcado como substituído por 0004-stack-com-bun.md
+new-adr: índice docs/adr/README.md atualizado; preencha Contexto, Decisão, Alternativas e Consequências.
+
+$ git diff docs/adr/
+--- a/docs/adr/0001-escolha-de-stack.md
+-- Status: Aceito
++- Status: Substituído por [0004](0004-stack-com-bun.md)
+--- a/docs/adr/README.md
+-| [0001](0001-escolha-de-stack.md) | Escolha de stack do starter kit | Aceito | 2026-12-04 |
++| [0001](0001-escolha-de-stack.md) | Escolha de stack do starter kit | Substituído por [0004](0004-stack-com-bun.md) | 2026-12-04 |
++| [0004](0004-stack-com-bun.md) | Stack com Bun | Proposto | 2026-12-09 |
+
+$ grep -A1 '^- Data' docs/adr/0004-stack-com-bun.md
+- Data: 2026-12-09
+- Substitui: [0001](0001-escolha-de-stack.md)
+```
+
+Se o ADR não existe, já foi substituído ou não está no índice, o comando falha sem alterar nenhum arquivo.
+
+### Lembrete de spec delta no PR
+
+Quando um PR altera `src/` ou `scripts/` sem nenhum `openspec/changes/<id>/specs/<capability>/spec.md`, o workflow [Spec reminder](.github/workflows/spec-reminder.yml) publica um único comentário (atualizado a cada push e apagado quando o spec delta chega ou o PR recebe o rótulo `sem-spec`). O mesmo teste roda localmente:
+
+```console
+$ git diff --name-only main... | node scripts/check-spec-delta.mjs
+<!-- sdd-spec-reminder -->
+### Lembrete: mudança de código sem spec delta
+
+Este PR altera código, mas não traz nenhum spec delta do OpenSpec (`openspec/changes/<id>/specs/<capability>/spec.md`):
+
+- `src/slugify.ts`
+...
+```
+
+Sem saída significa que não há o que lembrar. O lembrete nunca falha o PR.
+
 ### Módulo de exemplo
 
 O módulo de exemplo gera slugs para URLs, conforme a spec [`example-slugify`](openspec/specs/example-slugify/spec.md):
@@ -124,7 +175,7 @@ check-adr: 1 problema(s) em docs/adr:
 ```text
 propor change ──► revisar spec ──► TDD (teste vermelho → código → verde) ──► merge ──► arquivar change
                                                      │
-                                                     └─► decisão arquitetural? ──► npm run new:adr
+                                                     └─► decisão arquitetural? ──► npm run new:adr [--supersedes NNNN]
 ```
 
 ## Arquitetura
@@ -142,15 +193,17 @@ flowchart LR
     CH -- "openspec archive" --> SP
     CH -- "cenários viram testes" --> T
     T -- "TDD" --> C
-    NEW["npm run new:adr"] -- "cria NNNN + linha no índice" --> ADR
+    NEW["npm run new:adr<br/>[--supersedes NNNN]"] -- "cria NNNN + linha no índice<br/>marca o antigo como substituído" --> ADR
 
     subgraph CI["GitHub Actions"]
         CI1["ci.yml<br/>typecheck, markdownlint, check:adr,<br/>vitest, openspec validate, links"]
         CI2["template.yml<br/>smoke-template.sh: projeto gerado<br/>com e sem exemplo"]
+        CI3["spec-reminder.yml (opcional)<br/>check-spec-delta.mjs: comenta no PR<br/>se há código sem spec delta"]
     end
 
     Repo --> CI1
     Repo -- "git ls-files → pasta temporária" --> CI2
+    PR["Pull request"] -- "arquivos alterados" --> CI3
 ```
 
 Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -163,7 +216,7 @@ Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
 │   ├── ISSUE_TEMPLATE/          # proposta de change, bug, decisão arquitetural
 │   ├── pull_request_template.md # checklist de spec, ADR e testes
 │   ├── dependabot.yml
-│   └── workflows/               # ci.yml e template.yml
+│   └── workflows/               # ci.yml, template.yml e spec-reminder.yml (opcional)
 ├── .devcontainer/               # Node 22 + OpenSpec
 ├── docs/adr/                    # ADRs (MADR), template e índice
 ├── openspec/
@@ -172,6 +225,7 @@ Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
 │   └── specs/                   # specs vivas (estado atual do sistema)
 ├── scripts/
 │   ├── check-adr.mjs            # validador de ADRs
+│   ├── check-spec-delta.mjs     # detecta código sem spec delta (usado pelo spec-reminder)
 │   ├── new-adr.mjs              # gerador do próximo ADR
 │   └── smoke-template.sh        # gera e verifica um projeto a partir do template
 ├── src/slugify.ts               # módulo de exemplo
@@ -188,8 +242,8 @@ Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Criar ADR numerado e atualizar o índice com um comando (`npm run new:adr`, v0.2.0).
 - [x] CI que valida o próprio template gerando um projeto de exemplo (v0.2.0).
 - [x] Devcontainer com Node 22 e OpenSpec (v0.2.0).
-- [ ] `npm run new:adr -- --supersedes NNNN`: marcar o ADR antigo como substituído automaticamente.
-- [ ] Workflow opcional que comenta no PR quando há change sem spec delta.
+- [x] `npm run new:adr -- --supersedes NNNN`: marcar o ADR antigo como substituído automaticamente (v0.3.0).
+- [x] Workflow opcional que comenta no PR quando há mudança de código sem spec delta (v0.3.0).
 - [ ] Variante do template para Python (uv + pytest).
 - [ ] ESLint, se um ADR justificar a dependência extra.
 

@@ -17,6 +17,7 @@ Instruções para agentes de código (Claude Code, Codex, Copilot etc.) neste re
 - `npm run check`: tudo acima mais `openspec validate --all --strict`.
 - `npm run new:adr -- "Título"`: cria o próximo ADR em `docs/adr/` e atualiza o índice.
 - `npm run new:adr -- --supersedes NNNN "Título"`: idem, marcando o ADR NNNN como substituído (no ADR antigo, no novo e no índice).
+- `git diff --name-only main... | node scripts/check-spec-delta.mjs`: imprime o lembrete do PR se há código alterado sem spec delta (nada = ok).
 - `scripts/smoke-template.sh [com-exemplo|sem-exemplo]`: gera um projeto a partir do template numa pasta temporária e roda `npm run check` nele.
 
 ## Convenções

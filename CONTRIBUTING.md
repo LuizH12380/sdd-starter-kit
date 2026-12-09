@@ -26,7 +26,7 @@ openspec validate add-minha-feature --strict
 
 ## 2. Revisar a spec
 
-Abra um PR (pode ser rascunho) só com a change. A revisão discute **o quê** e **por quê** antes do **como**: requisitos ambíguos, cenários faltando, impacto. Ajuste a spec até haver acordo.
+Abra um PR (pode ser rascunho) só com a change. Se o PR alterar `src/` ou `scripts/` sem spec delta, o workflow opcional `Spec reminder` comenta lembrando; quando não há mudança de comportamento, aplique o rótulo `sem-spec` e o comentário some. A revisão discute **o quê** e **por quê** antes do **como**: requisitos ambíguos, cenários faltando, impacto. Ajuste a spec até haver acordo.
 
 ## 3. Implementar com TDD
 

@@ -13,5 +13,5 @@
 ## 3. Fechamento
 
 - [x] 3.1 Criar o ADR 0003 com `npm run new:adr` e preencher as seções
-- [ ] 3.2 Documentar o lembrete no README, CONTRIBUTING e AGENTS
+- [x] 3.2 Documentar o lembrete no README, CONTRIBUTING e AGENTS
 - [ ] 3.3 Arquivar a change com `openspec archive add-spec-delta-reminder --yes` e verificar a spec viva `spec-delta-reminder`
