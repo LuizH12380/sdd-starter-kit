@@ -6,6 +6,19 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [0.3.0] - 2026-12-09
+
+### Adicionado
+
+- `npm run new:adr -- --supersedes NNNN "Título"`: cria o ADR novo com a linha `- Substitui: [NNNN](...)`, troca o Status do ADR antigo para `Substituído por [MMMM](...)` e atualiza a coluna Status dele no índice. Falha sem alterar nada se o ADR não existe, já foi substituído, não tem Status ou está fora do índice. Requisitos novos na capability `adr-generator`.
+- Workflow opcional `Spec reminder` (`.github/workflows/spec-reminder.yml`) e `scripts/check-spec-delta.mjs`: comentam no PR quando `src/` ou `scripts/` mudam sem spec delta do OpenSpec, mantendo um único comentário (atualizado a cada push e apagado quando o spec delta chega ou o PR recebe o rótulo `sem-spec`). Não bloqueia o merge; desliga com a variável `SPEC_REMINDER=off`. Nova capability `spec-delta-reminder`.
+- ADR 0003: lembrete de spec delta como comentário não bloqueante.
+
+### Alterado
+
+- Índice de ADRs, README, `CONTRIBUTING.md` e `AGENTS.md` documentam `--supersedes` e o lembrete de spec delta.
+- GitHub Actions `actions/checkout` e `actions/setup-node` atualizadas para v7 (Dependabot).
+
 ## [0.2.0] - 2026-12-07
 
 ### Adicionado
@@ -31,6 +44,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - CI com typecheck, markdownlint, validação de ADRs, testes, `openspec validate --all --strict` e checagem offline de links.
 - `AGENTS.md`, `CONTRIBUTING.md`, template de PR e issue forms (proposta de change, bug, decisão arquitetural).
 
-[Não lançado]: https://github.com/LuizH12380/sdd-starter-kit/compare/v0.2.0...HEAD
+[Não lançado]: https://github.com/LuizH12380/sdd-starter-kit/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LuizH12380/sdd-starter-kit/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LuizH12380/sdd-starter-kit/compare/23dd1f0...v0.2.0
 [0.1.0]: https://github.com/LuizH12380/sdd-starter-kit/tree/23dd1f0
