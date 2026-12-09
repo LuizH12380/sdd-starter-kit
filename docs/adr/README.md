@@ -30,3 +30,4 @@ Com `--supersedes NNNN`, além de criar o ADR novo (MMMM), o comando acrescenta 
 | --- | --- | --- | --- |
 | [0001](0001-escolha-de-stack.md) | Escolha de stack do starter kit | Aceito | 2026-12-04 |
 | [0002](0002-gerador-de-adrs-sem-dependencias.md) | Gerador de ADRs sem dependências | Aceito | 2026-12-07 |
+| [0003](0003-lembrete-de-spec-delta-como-comentario-nao-bloqueante.md) | Lembrete de spec delta como comentário não bloqueante | Aceito | 2026-12-09 |
