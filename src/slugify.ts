@@ -26,3 +26,4 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
 
   return slug;
 }
+// teste do lembrete de spec delta
