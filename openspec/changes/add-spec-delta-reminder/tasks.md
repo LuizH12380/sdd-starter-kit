@@ -7,7 +7,7 @@
 
 ## 2. Implementação (verde)
 
-- [ ] 2.1 Implementar `scripts/check-spec-delta.mjs` (`analyzeChanges`, `reminderComment` e CLI) até todos os testes passarem
+- [x] 2.1 Implementar `scripts/check-spec-delta.mjs` (`analyzeChanges`, `reminderComment` e CLI) até todos os testes passarem
 - [ ] 2.2 Criar `.github/workflows/spec-reminder.yml` e verificar o YAML com `npm run lint` e um PR de teste
 
 ## 3. Fechamento
