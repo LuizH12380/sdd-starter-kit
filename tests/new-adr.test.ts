@@ -217,3 +217,121 @@ describe("CLI scripts/new-adr.mjs", () => {
     expect(stderr).toMatch(/Uso: npm run new:adr -- "Título"/);
   });
 });
+
+describe("createAdr: substituir um ADR existente (supersedes)", () => {
+  it("cria o novo ADR com link para o antigo e marca o antigo como substituído", () => {
+    seed("0001-a.md");
+    const before = read("0001-a.md");
+
+    const result = createAdr({ dir, title: "Nova stack", date: "2026-12-09", supersedes: "0001" });
+
+    expect(result.file).toBe("0002-nova-stack.md");
+    expect(result.supersedes).toBe("0001-a.md");
+    const created = read("0002-nova-stack.md");
+    expect(created).toContain("\n- Data: 2026-12-09\n- Substitui: [0001](0001-a.md)\n");
+    expect(read("0001-a.md")).toBe(
+      before.replace("- Status: Aceito", "- Status: Substituído por [0002](0002-nova-stack.md)"),
+    );
+  });
+
+  it("atualiza a coluna Status do antigo no índice e acrescenta a linha nova", () => {
+    seed("0001-a.md");
+    const before = read("README.md");
+
+    createAdr({ dir, title: "Nova stack", date: "2026-12-09", supersedes: "0001" });
+
+    const oldRow = "| [0001](0001-a.md) | Decisão | Substituído por [0002](0002-nova-stack.md) | 2026-12-04 |\n";
+    const newRow = "| [0002](0002-nova-stack.md) | Nova stack | Proposto | 2026-12-09 |\n";
+    expect(read("README.md")).toBe(before.replace(row("0001-a.md"), oldRow + newRow));
+  });
+
+  it("aceita o número sem zeros à esquerda", () => {
+    seed("0001-a.md", "0002-b.md");
+
+    createAdr({ dir, title: "Troca", date: "2026-12-09", supersedes: "1" });
+
+    expect(read("0001-a.md")).toContain("\n- Status: Substituído por [0003](0003-troca.md)\n");
+    expect(read("0002-b.md")).toContain("\n- Status: Aceito\n");
+  });
+
+  it("troca a linha Status inteira, inclusive o comentário do template", () => {
+    seed("0001-a.md");
+    createAdr({ dir, title: "Do template", date: "2026-12-08" });
+
+    createAdr({ dir, title: "Substituta", date: "2026-12-09", supersedes: "0002" });
+
+    const lines = read("0002-do-template.md").split("\n");
+    expect(lines.filter((l) => l.startsWith("- Status:"))).toEqual([
+      "- Status: Substituído por [0003](0003-substituta.md)",
+    ]);
+  });
+
+  it("produz ADRs e índice aceitos pelo check-adr", () => {
+    seed("0001-a.md");
+
+    createAdr({ dir, title: "Nova stack", date: "2026-12-09", supersedes: "0001" });
+
+    expect(checkAdrs(dir)).toEqual([]);
+  });
+});
+
+describe("createAdr: substituição inválida", () => {
+  it("falha quando o ADR a substituir não existe", () => {
+    seed("0001-a.md");
+    const before = snapshotDir();
+
+    expect(() => createAdr({ dir, title: "X", date: "2026-12-09", supersedes: "0042" })).toThrow(/0042/);
+    expect(snapshotDir()).toEqual(before);
+  });
+
+  it("falha quando o ADR já foi substituído", () => {
+    seed("0001-a.md", "0002-b.md");
+    write("0001-a.md", adr("0001").replace("- Status: Aceito", "- Status: Substituído por [0002](0002-b.md)"));
+    const before = snapshotDir();
+
+    expect(() => createAdr({ dir, title: "X", date: "2026-12-09", supersedes: "0001" })).toThrow(/já foi substituído/);
+    expect(snapshotDir()).toEqual(before);
+  });
+
+  it("falha com valor fora do formato NNNN", () => {
+    seed("0001-a.md");
+    const before = snapshotDir();
+
+    expect(() => createAdr({ dir, title: "X", date: "2026-12-09", supersedes: "abc" })).toThrow(/NNNN/);
+    expect(snapshotDir()).toEqual(before);
+  });
+
+  it("falha quando o ADR antigo não tem linha Status", () => {
+    seed("0001-a.md");
+    write("0001-a.md", adr("0001").replace("- Status: Aceito\n", ""));
+    const before = snapshotDir();
+
+    expect(() => createAdr({ dir, title: "X", date: "2026-12-09", supersedes: "0001" })).toThrow(/Status/);
+    expect(snapshotDir()).toEqual(before);
+  });
+
+  it("falha quando o ADR antigo não está no índice", () => {
+    seed("0001-a.md");
+    write("README.md", INDEX_HEAD + "\nRodapé.\n");
+    const before = snapshotDir();
+
+    expect(() => createAdr({ dir, title: "X", date: "2026-12-09", supersedes: "0001" })).toThrow(/índice/);
+    expect(snapshotDir()).toEqual(before);
+  });
+});
+
+describe("CLI scripts/new-adr.mjs --supersedes", () => {
+  it("cria o ADR, marca o antigo e informa as duas coisas", () => {
+    seed("0001-a.md");
+
+    const out = execFileSync(
+      "node",
+      [SCRIPT, "--supersedes", "0001", "Nova stack", "--dir", dir, "--date", "2026-12-09"],
+      { encoding: "utf8" },
+    );
+
+    expect(out).toContain(join(dir, "0002-nova-stack.md"));
+    expect(out).toMatch(/0001-a\.md marcado como substituído/);
+    expect(read("0001-a.md")).toContain("- Status: Substituído por [0002](0002-nova-stack.md)");
+  });
+});
