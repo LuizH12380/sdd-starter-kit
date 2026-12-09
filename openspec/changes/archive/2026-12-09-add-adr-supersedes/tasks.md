@@ -13,4 +13,4 @@
 ## 3. Fechamento
 
 - [x] 3.1 Documentar `--supersedes` no índice de ADRs, README, CONTRIBUTING e AGENTS
-- [ ] 3.2 Arquivar a change com `openspec archive add-adr-supersedes --yes` e verificar a spec viva `adr-generator`
+- [x] 3.2 Arquivar a change com `openspec archive add-adr-supersedes --yes` e verificar a spec viva `adr-generator`
