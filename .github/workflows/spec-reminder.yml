@@ -1,0 +1,73 @@
+name: Spec reminder
+
+# Opcional e não bloqueante: comenta no PR quando há mudança de código (src/, scripts/)
+# sem spec delta do OpenSpec (openspec/changes/<id>/specs/<capability>/spec.md).
+# Desligar no repositório: variável SPEC_REMINDER=off (Settings → Secrets and variables → Actions → Variables).
+# Pular um PR: rótulo "sem-spec". Outros diretórios de código: edite CODE_PREFIXES abaixo.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: spec-reminder-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  reminder:
+    name: Lembrete de spec delta
+    if: vars.SPEC_REMINDER != 'off'
+    runs-on: ubuntu-latest
+    env:
+      CODE_PREFIXES: src/,scripts/
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Verificar spec delta
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SKIP: ${{ contains(github.event.pull_request.labels.*.name, 'sem-spec') }}
+        run: |
+          if [[ "$SKIP" == "true" ]]; then
+            echo "Rótulo sem-spec presente: lembrete desligado para este PR."
+            : > reminder.md
+          else
+            git diff --name-only "$BASE_SHA...$HEAD_SHA" | node scripts/check-spec-delta.mjs --code "$CODE_PREFIXES" > reminder.md
+          fi
+          if [[ -s reminder.md ]]; then cat reminder.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Atualizar comentário no PR
+        # Em PRs de forks o token é só leitura; o lembrete nunca deve deixar o PR vermelho.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          marker='<!-- sdd-spec-reminder -->'
+          existing="$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)"
+          if [[ -s reminder.md ]]; then
+            if [[ -n "$existing" ]]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@reminder.md > /dev/null
+              echo "Comentário $existing atualizado."
+            else
+              gh api "repos/$REPO/issues/$PR/comments" -F body=@reminder.md > /dev/null
+              echo "Comentário criado."
+            fi
+          elif [[ -n "$existing" ]]; then
+            gh api -X DELETE "repos/$REPO/issues/comments/$existing"
+            echo "Comentário $existing removido: há spec delta ou rótulo sem-spec."
+          else
+            echo "Nada a comentar."
+          fi
