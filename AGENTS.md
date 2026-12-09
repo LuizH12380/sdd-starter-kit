@@ -16,6 +16,7 @@ Instruções para agentes de código (Claude Code, Codex, Copilot etc.) neste re
 - `npm run lint`: typecheck, markdownlint e `check:adr`.
 - `npm run check`: tudo acima mais `openspec validate --all --strict`.
 - `npm run new:adr -- "Título"`: cria o próximo ADR em `docs/adr/` e atualiza o índice.
+- `npm run new:adr -- --supersedes NNNN "Título"`: idem, marcando o ADR NNNN como substituído (no ADR antigo, no novo e no índice).
 - `scripts/smoke-template.sh [com-exemplo|sem-exemplo]`: gera um projeto a partir do template numa pasta temporária e roda `npm run check` nele.
 
 ## Convenções
