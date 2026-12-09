@@ -3,7 +3,7 @@
 ## 1. Spec e testes (vermelho)
 
 - [x] 1.1 Rodar `openspec validate add-spec-delta-reminder --strict` e verificar que passa
-- [ ] 1.2 Escrever `tests/check-spec-delta.test.ts` com um teste por cenário da spec `spec-delta-reminder` e verificar que falham
+- [x] 1.2 Escrever `tests/check-spec-delta.test.ts` com um teste por cenário da spec `spec-delta-reminder` e verificar que falham
 
 ## 2. Implementação (verde)
 
