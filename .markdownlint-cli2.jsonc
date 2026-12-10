@@ -8,5 +8,5 @@
     "MD041": false // templates de issue/PR começam com front matter
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules/**", "openspec/changes/**", "openspec/specs/**", ".claude/**", "CHANGELOG.md"]
+  "ignores": ["node_modules/**", "openspec/changes/**", "openspec/specs/**", "CHANGELOG.md"]
 }
